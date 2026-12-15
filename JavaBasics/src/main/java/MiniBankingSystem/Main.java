@@ -1,7 +1,6 @@
 package MiniBankingSystem;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
@@ -12,13 +11,6 @@ public class Main {
         bankList.add(new Bank("Axis Bank","Habsiguda","UTIB00002"));
         bankList.add(new Bank("SBI Bank","Tilak Nagar","SBI000032"));
         bankList.add(new Bank("HDFC Bank","Golnaka","HDFC000212"));
-
-        Card c1 = new Card( 1436);
-        Card c2 = new Card(  1436);
-
-        Account acc1 = new Account(AccountType.SAVINGS, bankList.get(0));
-        Account acc2 = new Account(AccountType.SAVINGS, bankList.get(1));
-
         int choice;
         do{
             System.out.println("=====Welcome to BMS======");
@@ -42,6 +34,10 @@ public class Main {
         System.out.println("Enter the bank where you want to create account");;
         showBankList();
         int selectedBank = sc.nextInt()-1;
+        if(selectedBank > bankList.size()){
+            System.out.println("Choose bank from the list");
+            return;
+        }
         System.out.println("======Enter account details======");
         System.out.println("Choose Account Type. \n1.SAVINGS \n2.CURRENT");
         int selectedAccountType = sc.nextInt()-1;
@@ -56,6 +52,10 @@ public class Main {
         System.out.println("Choose your bank");
         showBankList();
         int selectedBank = sc.nextInt()-1;
+        if(selectedBank > bankList.size()){
+            System.out.println("Choose bank from the list");
+            return;
+        }
         Bank bank = bankList.get(selectedBank);
         Account fetchedAccount = BankService.getBankAccount(bank);
         if(fetchedAccount == null){
@@ -105,6 +105,10 @@ public class Main {
         System.out.println("Enter Card No");
         String enteredCardNo = sc.next();
         Card fetchedCard = fetchedAccount.getCard();
+        if (fetchedCard == null) {
+            System.out.println("=== No card linked to this account. Request a card first. ===");
+            return;
+        }
         if(!fetchedCard.getCardNo().equals(enteredCardNo)){
             System.out.println("===Wrong card number===");
             return;
@@ -116,7 +120,14 @@ public class Main {
             return;
         }
         System.out.println("Enter Amount to withdraw");
-        double enteredWithdrawalAmount = sc.nextDouble();
+        double enteredWithdrawalAmount;
+        do{
+            enteredWithdrawalAmount = sc.nextDouble();
+            if(enteredWithdrawalAmount <= 0){
+                System.out.println("Enter valid withdrawal amount");
+            }
+        }while(enteredWithdrawalAmount > 0);
+
         if(fetchedAccount.getBankBalance() < enteredWithdrawalAmount){
             System.out.println("=====No Balance=====");
             return;
@@ -140,7 +151,14 @@ public class Main {
             return;
         }
         System.out.println("Enter Amount to deposit");
-        double enteredDepositAmount = sc.nextDouble();
+        double enteredDepositAmount;
+        do{
+            enteredDepositAmount = sc.nextDouble();
+            if(enteredDepositAmount <= 0){
+                System.out.println("Enter valid withdrawal amount");
+            }
+        }while(enteredDepositAmount > 0);
+
         fetchedAccount.setBankBalance(fetchedAccount.getBankBalance() + enteredDepositAmount);
         System.out.println("Account deposit successful!!!");
     }

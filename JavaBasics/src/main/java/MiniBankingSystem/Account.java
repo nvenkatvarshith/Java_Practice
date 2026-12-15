@@ -38,6 +38,10 @@ public class Account {
     }
 
     public void setBankBalance(double bankBalance) {
+        if(bankBalance < 0){
+            System.out.println("Enter proper value for bank account");
+            return;
+        }
         this.bankBalance = bankBalance;
     }
 
