@@ -1,4 +1,4 @@
-package MiniBankingSystem;
+package MiniBankingSystem.Account;
 
 import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
@@ -9,7 +9,7 @@ public class Card {
     private int pin;
     private LocalDate expirydate;
 
-    Card(int pin){
+    public Card(int pin){
         this.cardNo = "4111"+ ThreadLocalRandom.current().nextInt(10_000_000, 100_000_000);
         this.cvv = ThreadLocalRandom.current().nextInt(100,1000);
         this.pin = pin;

@@ -1,26 +1,28 @@
-package MiniBankingSystem;
+package MiniBankingSystem.Bank;
 
-import java.util.ArrayList;
-import java.util.List;
+import MiniBankingSystem.Account.Account;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Bank {
     private String name;
     private String address;
     private String ifsc;
-    private List<Account> accounts;
+    private Map<Long, Account> accounts;
 
     public Bank(String name, String address, String ifsc) {
         this.name = name;
         this.address = address;
         this.ifsc = ifsc;
-        this.accounts = new ArrayList<>();
+        this.accounts = new HashMap<>();
     }
 
     public void displaySelfDetails(){
         System.out.println("=====BANK DETAILS=====");
         System.out.println(name+" | "+address+" | "+ifsc);
-        for(Account a: accounts){
-            System.out.println(a);
+        for(Long accNo: accounts.keySet()){
+            System.out.println(accounts.get(accNo));
         }
     }
 
@@ -53,11 +55,11 @@ public class Bank {
         this.ifsc = ifsc;
     }
 
-    public List<Account> getAccounts() {
+    public Map<Long,Account> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(List<Account> accounts) {
+    public void setAccounts(Map<Long,Account> accounts) {
         this.accounts = accounts;
     }
 }

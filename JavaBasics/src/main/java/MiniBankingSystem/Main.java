@@ -1,5 +1,13 @@
 package MiniBankingSystem;
 
+import MiniBankingSystem.Account.Account;
+import MiniBankingSystem.Account.AccountType;
+import MiniBankingSystem.Account.Card;
+import MiniBankingSystem.Bank.Bank;
+import MiniBankingSystem.Bank.BankService;
+import MiniBankingSystem.Exception.AccountNotFoundException;
+import MiniBankingSystem.Exception.InsufficientFundsException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -21,7 +29,12 @@ public class Main {
                     break;
                 case 2: showBankAccounts();
                     break;
-                case 3: atmServices();
+                case 3:
+                    try{
+                        atmServices();
+                    }catch (RuntimeException e){
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 default:
                     System.out.println("Thank you for banking with us");
@@ -59,8 +72,7 @@ public class Main {
         Bank bank = bankList.get(selectedBank);
         Account fetchedAccount = BankService.getBankAccount(bank);
         if(fetchedAccount == null){
-            System.out.println("====Account Not Found====");
-            return;
+            throw new AccountNotFoundException("===Account Not Found!!!===");
         }
         System.out.println("1. Request New Card \n2. Set New Pin \n3. Withdrawal \n4. Deposit");
         int selectedChoice = sc.nextInt();
@@ -126,11 +138,10 @@ public class Main {
             if(enteredWithdrawalAmount <= 0){
                 System.out.println("Enter valid withdrawal amount");
             }
-        }while(enteredWithdrawalAmount > 0);
+        }while(enteredWithdrawalAmount < 0);
 
         if(fetchedAccount.getBankBalance() < enteredWithdrawalAmount){
-            System.out.println("=====No Balance=====");
-            return;
+            throw new InsufficientFundsException("====Insufficient bank balance====");
         }
         fetchedAccount.setBankBalance(fetchedAccount.getBankBalance() - enteredWithdrawalAmount);
         System.out.println("Account withdrawal successful!!!");
@@ -157,7 +168,7 @@ public class Main {
             if(enteredDepositAmount <= 0){
                 System.out.println("Enter valid withdrawal amount");
             }
-        }while(enteredDepositAmount > 0);
+        }while(enteredDepositAmount < 0);
 
         fetchedAccount.setBankBalance(fetchedAccount.getBankBalance() + enteredDepositAmount);
         System.out.println("Account deposit successful!!!");

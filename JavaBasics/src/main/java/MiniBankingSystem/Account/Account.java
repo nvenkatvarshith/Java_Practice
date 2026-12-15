@@ -1,9 +1,7 @@
-package MiniBankingSystem;
+package MiniBankingSystem.Account;
 
 
-enum AccountType{
-    SAVINGS, CURRENT
-}
+import MiniBankingSystem.Bank.Bank;
 
 public class Account {
     private long accountNo;
