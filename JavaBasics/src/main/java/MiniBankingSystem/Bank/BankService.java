@@ -1,6 +1,7 @@
 package MiniBankingSystem.Bank;
 
 import MiniBankingSystem.Account.Account;
+import MiniBankingSystem.Exception.AccountNotFoundException;
 
 import java.util.Map;
 import java.util.Scanner;
@@ -17,6 +18,10 @@ public class BankService {
     public static Account getBankAccount(Bank bank){
         System.out.println("Enter Account Number");
         long accNo = sc.nextLong();
-        return bank.getAccounts().get(accNo);
+        Account account = bank.getAccounts().get(accNo);
+        if (account == null) {
+            throw new AccountNotFoundException("Account " + accNo + " not found in " + bank.getName());
+        }
+        return account;
     }
 }

@@ -21,8 +21,8 @@ public class Bank {
     public void displaySelfDetails(){
         System.out.println("=====BANK DETAILS=====");
         System.out.println(name+" | "+address+" | "+ifsc);
-        for(Long accNo: accounts.keySet()){
-            System.out.println(accounts.get(accNo));
+        for(Account account: accounts.values()){
+            System.out.println(account);
         }
     }
 

@@ -3,6 +3,8 @@ package MiniBankingSystem.Account;
 
 import MiniBankingSystem.Bank.Bank;
 
+import java.util.Objects;
+
 public class Account {
     private long accountNo;
     private double bankBalance;
@@ -17,6 +19,26 @@ public class Account {
         this.accountType = accountType;
         this.card = null;
         this.bank = bank;
+    }
+
+    @Override
+    public boolean equals(Object obj){
+        if (this == obj) {
+            return true;
+        }
+        if(obj == null){
+            return false;
+        }
+        Account acc = (Account) obj;
+        if(this.accountNo == acc.accountNo){
+            return Objects.equals(this.bank.getIfsc(), acc.bank.getIfsc());
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(accountNo, bank.getIfsc());
     }
 
     public String toString(){
